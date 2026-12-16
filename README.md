@@ -12,28 +12,3 @@ mpiexec -n 8 ./ex54 -m 20 -tf 1 -fine_ts_monitor
 ```
 
 `compare.sh` also runs `ex54` on one interval to get the serial solution.
-
-## Running on Shaheen III
-
-```bash
-# on the login node, work in /scratch
-cd /scratch/$USER
-git clone <this repo> parareal
-
-# environment (use the same modules at build and run time)
-module load cray-petsc cray-python
-
-# XBraid (built once, static library)
-git clone https://github.com/XBraid/xbraid.git /scratch/$USER/xbraid
-make -C /scratch/$USER/xbraid/braid MPICC=cc
-
-# build
-cd /scratch/$USER/parareal
-make XBRAID_DIR=/scratch/$USER/xbraid
-
-# run (Slurm can't create the log directory itself)
-mkdir -p logs
-sbatch parareal_shaheen.slurm
-```
-
-Results go to `logs/compare_np{4,16,64}.txt`.
