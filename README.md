@@ -21,7 +21,7 @@ PETSc and XBraid give the same residual at every iteration; both converge to `to
 
 ![Convergence of PETSc Parareal vs XBraid](figures/convergence.png)
 
-Both final solutions agree with the serial fine solve to well within the tolerance. PETSc ends closer to the serial solution, likely because `ex54` applies one more coarse correction after the last residual check:
+Both final solutions agree with the serial fine solve to well within the tolerance. The serial reference is computed with PETSc, which solves each backward Euler step with LU, while `xbraid_heat` uses the Thomas algorithm. The two linear solvers alone differ by 4e-11 after 1280 serial steps, so that is the floor for XBraid in this comparison; it does not come from Parareal:
 
 ![Final solution difference vs serial](figures/final_error.png)
 
